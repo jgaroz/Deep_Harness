@@ -6,6 +6,7 @@ first one would mean that saved progress no longer works, and that should never 
 
 ## Unreleased
 
+- The game is online: https://jgaroz.github.io/Deep_Harness/
 - Fixed: with the wide letters that Linux uses when the web fonts do not load, the buttons at the top touched the hull,
   and a few long words left their boxes.
 

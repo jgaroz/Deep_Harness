@@ -57,7 +57,8 @@ The tests check most of these. When a test stops you, it is usually right.
 
 ## Ask a person first
 
-- Pushing, publishing, releasing, or changing the settings of the repository
+- Pushing, publishing, releasing, or changing the settings of the repository. Whatever reaches `main` is online for
+  players a minute later
 - Deleting files or work that you did not make in this task
 - Adding a dependency, a service or a network request
 - Changing the save, the pearls that open a zone, or a decision in `docs/decisions.md`

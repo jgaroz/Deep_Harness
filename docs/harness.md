@@ -43,6 +43,10 @@ back once if they fail. If they still fail, it tells the person.
 
 The first two run on GitHub for every pull request: see `.github/workflows/checks.yml`.
 
+**Delivery.** GitHub Pages serves the `main` branch at https://jgaroz.github.io/Deep_Harness/, about a minute after every
+push. It does not wait for the checks. So work on a branch, and merge it when they have passed. The empty file
+`.nojekyll` tells GitHub to serve the files as they are.
+
 **Boundaries.** What an agent may do on its own is up to the person who runs it. The project ships hooks that give
 feedback, and no rule that allows or blocks anything.
 

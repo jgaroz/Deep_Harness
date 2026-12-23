@@ -4,7 +4,7 @@
 
 **A browser game that teaches agentic engineering in 20 dives, for any language model.**
 
-![The first screen: a small diver called Pip hangs from a ship on a rope, next to the title Deep Harness](docs/images/start.webp)
+[![The first screen: a small diver called Pip hangs from a ship on a rope, next to the title Deep Harness](docs/images/start.webp)](https://jgaroz.github.io/Deep_Harness/)
 
 This is Pip. The light in the helmet is a language model: clever, but with no hands, no memory and no brakes. Everything
 around it is the _harness_, and that is your job. Give Pip tools and clear orders, manage its air, guard the gate, lead a
@@ -12,9 +12,10 @@ crew and calibrate a judge, all the way down to the deepest place in the ocean.
 
 ## Play
 
-Download the project and open `index.html`. That is all: there is nothing to install.
+**[Play it in your browser](https://jgaroz.github.io/Deep_Harness/)**. There is nothing to install.
 
-With [Node](https://nodejs.org) you can also run it from a local address:
+You can also download the project and open `index.html`, or run it from a local address with
+[Node](https://nodejs.org):
 
 ```sh
 npm start
