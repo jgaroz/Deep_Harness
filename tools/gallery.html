@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Deep Harness art sheet</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 16px;
+        background: #0c6a7a;
+        color: #fff;
+        font: 14px/1.3 system-ui;
+      }
+      section {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-bottom: 22px;
+      }
+      h2 {
+        width: 100%;
+        margin: 0;
+        font-size: 16px;
+      }
+      figure {
+        margin: 0;
+        text-align: center;
+      }
+      .dio {
+        width: 188px;
+        height: 188px;
+        border-radius: 50%;
+        box-shadow: 0 0 0 5px #fffaf0;
+      }
+      #pip svg {
+        width: 170px;
+      }
+      #cast svg {
+        width: 150px;
+      }
+      #cast .gear {
+        width: 84px;
+      }
+      #big svg {
+        width: 250px;
+      }
+      #ports svg {
+        width: 92px;
+        background: #0b4a56;
+        border-radius: 50%;
+      }
+      #icons figure {
+        width: 64px;
+        background: #fffaf0;
+        color: #07313b;
+        border-radius: 8px;
+        padding: 6px 2px;
+        font-size: 11px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Everything that is drawn in code, on one page. Open it directly, or run: npm run look -- gallery -->
+    <script src="../js/levels.js"></script>
+    <script src="../js/icons.js"></script>
+    <script src="../js/cast.js"></script>
+    <script src="../js/scenes.js"></script>
+    <script>
+      const show = (id, title, drawings) => {
+        const figures = drawings.map(([name, svg]) => `<figure>${svg}<figcaption>${name}</figcaption></figure>`);
+        document.body.insertAdjacentHTML(
+          'beforeend',
+          `<section id="${id}"><h2>${title}</h2>${figures.join('')}</section>`,
+        );
+      };
+
+      show(
+        'scenes',
+        'Portholes: js/scenes.js, one per dive',
+        Object.keys(SCENES).map(k => [k, scene(k)]),
+      );
+
+      const moods = [
+        ['idle', 0],
+        ['happy', 1],
+        ['think', 2],
+        ['alarm', 3],
+        ['star', 4],
+        ['dizzy', 0],
+        ['sleep', 5],
+      ];
+      show(
+        'pip',
+        'Pip: pip(mood, core, gear) in js/cast.js',
+        moods.map(([mood, gear]) => [`${mood}, gear ${gear}`, pip(mood, Object.keys(CORES)[gear % 4], gear)]),
+      );
+
+      show('cast', 'The rest of the cast, the gear, the settings and small props', [
+        ...['calm', 'doubt', 'cross', 'asleep'].map(mood => [`captain ${mood}`, captain(mood)]),
+        ...['sure', 'puzzled'].map(mood => [`judge ${mood}`, crab(mood)]),
+        ...[0, 1, 2, 3].map(k => [`scout ${k}`, scout(k)]),
+        ['bust', bust()],
+        ...Object.keys(CORES).map(k => [`core ${k}`, orb(k)]),
+        ...Object.keys(DIAL).flatMap(k => [1, 0].map(on => [`${k} ${on ? 'on' : 'off'}`, DIAL[k](on)])),
+        ...[0, 1, 2, 3, 4].map(k => [`gear ${k + 1}`, gearArt(k)]),
+        ...['turbine', 'pod', 'pearl', 'urchin'].map(k => [k, PROP[k]]),
+        ['bottle', PROP.bottle('A')],
+      ]);
+
+      show('big', 'Big props', [
+        ...[0, 1, 2, 3].map(n => [`clam ${n}`, clam(n)]),
+        ['angler', PROP.angler()],
+        ['crack', crack()],
+        ['hull points', helm(1) + helm(0)],
+      ]);
+
+      show(
+        'ports',
+        'Sorting ports: BINS in js/scenes.js',
+        Object.keys(BINS).map(k => [k, binArt(k)]),
+      );
+      show(
+        'icons',
+        'Icons: js/icons.js',
+        Object.keys(ICONS).map(k => [k, icon(k, 30)]),
+      );
+    </script>
+  </body>
+</html>

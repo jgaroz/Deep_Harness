@@ -1,0 +1,9 @@
+# What the tools produce
+shots/
+
+# What belongs to one person or one computer
+node_modules/
+.claude/settings.local.json
+CLAUDE.local.md
+.DS_Store
+Thumbs.db

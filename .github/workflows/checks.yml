@@ -1,0 +1,49 @@
+# The same commands that you run on your own computer. See docs/harness.md.
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quick:
+    name: Data, rules, texts and docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22 # the oldest version that has to work
+      - run: npm test
+      - name: Formatting
+        run: npm run format && git diff --exit-code
+
+  browser:
+    name: Every dive in a real browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: npm run test:browser
+        env:
+          CHROME_FLAGS: --no-sandbox # a throwaway machine that opens nothing but this game
+      - name: Keep the pictures of what failed
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: failed-screens
+          path: shots/
+          if-no-files-found: ignore

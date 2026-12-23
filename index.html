@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Deep Harness</title>
+    <meta
+      name="description"
+      content="A free browser game about agentic engineering. Guide Pip, a small diver powered by any language model, through 20 dives on agent loops, tools, context windows, permissions, prompt injection, multi-agent crews, evals and cost."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Bowlby+One&display=swap"
+    />
+    <link rel="stylesheet" href="css/game.css" />
+  </head>
+  <body>
+    <canvas id="sea" aria-hidden="true"></canvas>
+
+    <main id="map" tabindex="-1">
+      <div id="world">
+        <div id="trail"></div>
+        <section id="hero">
+          <h1>Deep Harness</h1>
+          <p>
+            The model is the diver. You build everything that keeps it alive. Learn agentic engineering in 20 dives,
+            with any LLM.
+          </p>
+          <button class="go big" id="start">
+            <span>Start the dive</span>
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 5v14M6 13l6 6 6-6" />
+            </svg>
+          </button>
+        </section>
+        <div id="nodes"></div>
+        <div id="me"></div>
+      </div>
+    </main>
+
+    <nav id="top" aria-label="Game">
+      <div id="gauge">
+        <button
+          class="stat"
+          id="depth"
+          data-tap
+          data-tip="Depth|How deep you are on the map. Scroll down to go deeper."
+        >
+          Depth <b>0 m</b>
+        </button>
+        <button class="stat" id="rank" data-tap>Rank <b></b></button>
+        <button class="stat" id="sum" data-tap>Pearls <b></b></button>
+      </div>
+      <button class="menu" data-open="book" data-tip="|Every term you have learned, dive by dive.">Logbook</button>
+      <button class="menu" data-open="cog" data-tip="|Sound, countdown timers, Pip's color and your saved progress.">
+        Settings
+      </button>
+    </nav>
+
+    <section id="dive" hidden aria-label="Dive">
+      <header id="dh">
+        <button class="ghost" id="back" data-tip="|Back to the map. The Esc key does the same.">Map</button>
+        <b id="dt"></b>
+        <button class="stat" id="hull" data-tap></button>
+        <div id="prog" role="progressbar" aria-label="Dive progress" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+      </header>
+      <div id="stage">
+        <div id="who">
+          <div id="pip"></div>
+          <p id="say" aria-live="polite"></p>
+        </div>
+        <div id="panel"></div>
+      </div>
+    </section>
+
+    <div id="cracks" aria-hidden="true"></div>
+    <div id="toast" role="status"></div>
+    <dialog id="dlg"></dialog>
+
+    <script src="js/levels.js"></script>
+    <script src="js/icons.js"></script>
+    <script src="js/cast.js"></script>
+    <script src="js/scenes.js"></script>
+    <script src="js/ocean.js"></script>
+    <script src="js/sound.js"></script>
+    <script src="js/engines.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

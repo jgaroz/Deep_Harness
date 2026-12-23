@@ -1,0 +1,4 @@
+# Text files have the same line endings on every computer
+* text=auto eol=lf
+*.webp binary
+*.png binary
