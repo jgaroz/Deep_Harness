@@ -807,7 +807,7 @@ h1 {
   align-items: center;
   gap: 16px;
   padding: 11px max(18px, 2vw) 15px;
-  padding-right: 312px;
+  padding-right: calc(max(16px, 1.5vw) + 304px); /* the place of #top, also when its words are wide */
   color: #fff;
   background: var(--ink);
 }
@@ -928,6 +928,7 @@ h1 {
 }
 #panel {
   position: relative;
+  overflow-wrap: break-word; /* a long word breaks instead of leaving its box */
   background: var(--foam);
   border-radius: 22px;
   padding: clamp(18px, 2.5vw, 32px);
@@ -3626,7 +3627,7 @@ input[type='range'] {
   }
   #dh {
     gap: 10px;
-    padding: 9px 166px 13px 14px;
+    padding: 9px 172px 13px 14px;
   }
   #dh .ghost {
     padding-inline: 14px;
@@ -4184,7 +4185,7 @@ input[type='range'] {
     gap: 10px;
   }
 }
-@media (max-width: 340px) {
+@media (max-width: 359px) {
   #depth {
     display: none;
   }

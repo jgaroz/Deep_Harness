@@ -11,11 +11,14 @@ const { AsyncLocalStorage } = require('node:async_hooks'),
 
 const TOOLS = ['solver', 'autoplay'].map(f => fs.readFileSync(path.join(ROOT, `tools/${f}.js`), 'utf8')).join('\n');
 
-/* The windows the game must work in. On the laptop Pip still stands beside the puzzle, with the least room for both.
-   The small one is a side panel: narrow, low and zoomed. */
+/* When the web fonts do not load, the system chooses one, and on Linux it is a wide one. Verdana is as wide. */
+const WIDE_FONT = "Verdana, 'DejaVu Sans'";
+
+/* The windows the game must work in. The laptop is the hard case: Pip still stands beside the puzzle, there is the least
+   room for both, and the words are wide. The small one is a side panel: narrow, low and zoomed. */
 const SIZES = {
   desktop: { width: 1280, height: 800 },
-  laptop: { width: 1001, height: 700 },
+  laptop: { width: 1001, height: 700, font: WIDE_FONT },
   phone: { width: 375, height: 812, touch: true },
   'small window': { width: 513, height: 529, scale: 1.5 },
 };
@@ -43,6 +46,7 @@ function game(name) {
         put = saved === undefined ? '' : `localStorage.setItem('deep-harness-v1', ${JSON.stringify(text)});`;
       await page.open(server.url, put + before);
       await page.run(TOOLS);
+      if (options.font) await page.run(f => document.documentElement.style.setProperty('--body', f), options.font);
     };
     page.saved = () => page.run(() => JSON.parse(localStorage.getItem('deep-harness-v1')));
     page.text = selector => page.run(s => document.querySelector(s)?.innerText.replace(/\s+/g, ' ').trim(), selector);
@@ -79,4 +83,4 @@ function together(title, names, run) {
   describe(title, { concurrency: AT_ONCE }, () => names.forEach((name, i) => void test(name, part(name, i))));
 }
 
-module.exports = { game, progress, together, SIZES };
+module.exports = { game, progress, together, SIZES, WIDE_FONT };

@@ -1,6 +1,6 @@
 /* Everything around the dives: the settings, the logbook, leaving a dive, saved games, and windows of any width. */
 const assert = require('node:assert/strict'),
-  { game, progress, together, SIZES } = require('./helpers'),
+  { game, progress, together, SIZES, WIDE_FONT } = require('./helpers'),
   { LEVELS } = require('../helpers');
 
 const start = game('windows');
@@ -69,7 +69,7 @@ together('the settings', Object.keys(settings), name => settings[name]());
 
 const around = {
   async 'the map and the dialogs look right in every window'() {
-    for (const size of [...Object.values(SIZES), { width: 320, height: 568 }, { width: 341, height: 600 }]) {
+    for (const size of [...Object.values(SIZES), { width: 320, height: 568 }, { width: 360, height: 600 }]) {
       const page = await start(size, { pearls: progress(12) });
       await page.fine();
       for (const dialog of ['book', 'cog']) {
@@ -219,11 +219,9 @@ const saves = {
 together('saved games', Object.keys(saves), name => saves[name]());
 
 /* the two bars never overlap, cut a text or leave the window */
-together('the bars fit windows of any width', ['with web fonts', 'without web fonts'], async name => {
-  const page = await start(
-    { width: 1280, height: 800, calm: true, fonts: name === 'with web fonts' },
-    { pearls: progress() },
-  );
+const FONTS = { 'with web fonts': {}, 'without web fonts': { fonts: false }, 'with a wide font': { font: WIDE_FONT } };
+together('the bars fit windows of any width', Object.keys(FONTS), async name => {
+  const page = await start({ ...SIZES.desktop, calm: true, ...FONTS[name] }, { pearls: progress() });
   const faults = (where, selector) =>
     page.run(
       (at, s) => {
@@ -246,7 +244,7 @@ together('the bars fit windows of any width', ['with web fonts', 'without web fo
       selector,
     );
   const found = [];
-  for (const width of [320, 341, 375, 381, 430, 513, 600, 719, 721, 899, 901, 999, 1001, 1280, 1920]) {
+  for (const width of [320, 359, 360, 375, 381, 430, 513, 600, 719, 721, 899, 901, 999, 1001, 1280, 1920]) {
     await page.size(width);
     await page.pause(150);
     await page.run(() => autoplay.inspect());

@@ -6,6 +6,9 @@ first one would mean that saved progress no longer works, and that should never 
 
 ## Unreleased
 
+- Fixed: with the wide letters that Linux uses when the web fonts do not load, the buttons at the top touched the hull,
+  and a few long words left their boxes.
+
 ## 1.0.0 - 2026-12-23
 
 The first public version.
